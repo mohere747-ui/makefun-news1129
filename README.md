@@ -1,8 +1,8 @@
 # The World in One Day — Sunday 29 November 2026
 
 [![make.fun](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
-[![rank](https://make.fun/badge/news-image-20261129/mohere747-ui/news1129-repo/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard)
-[![reward](https://make.fun/badge/news-image-20261129/mohere747-ui/news1129-repo/reward.svg)](https://make.fun/bounty/news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/mohere747-ui/makefun-news1129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261129/mohere747-ui/makefun-news1129/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
 A single editorial broadsheet summing up the world news of **Sunday 29 November 2026**: the day's date, a one-line deck of the three lead stories, six key numbers, three drawn lead cards, eight secondary stories, a pin map of where it happened, and an indexed list of all 38 sourced stories. Disputed claims are attributed (`Russia says`, `officials say`, `MSF says`); nothing speculative is stated as fact.
 
