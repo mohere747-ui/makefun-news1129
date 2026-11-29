@@ -1,19 +1,18 @@
-// make.fun bounty "Sum up 29 November's world news in one image".
-// The whole job is to ship the image we prepared next to this file.
-
-// CommonJS on purpose: the sandbox runs `node main.ts` directly with no
-// bundler or ESM setup, so use require() / __dirname, never `import`.
+// 29 November 2026 world news in one image.
+// Ship the prepared news image to the output directory.
+// CommonJS: the sandbox runs `node main.ts` with no bundler.
 const fs = require('node:fs');
 const path = require('node:path');
 
-// /bot is read-only, so the only place we may write is the output directory.
+// Output location is configurable; /output is the default.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
-// Recursive mkdir makes repeated runs safe (and works if the dir is missing).
+// Recursive mkdir is safe on repeated runs and missing parents.
 fs.mkdirSync(outputDir, { recursive: true });
 
-// entry.png lives beside main.ts at the repository root.
+// entry.png sits beside this file.
 const source = path.join(__dirname, 'entry.png');
 const destination = path.join(outputDir, 'entry.png');
-// Deterministic copy: both grading runs write byte-identical output.
+
+// copyFileSync writes identical bytes on every run.
 fs.copyFileSync(source, destination);

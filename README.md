@@ -1,20 +1,13 @@
-# Sunday, 29 November 2026 — World News in One Image
-
-Bounty: [make.fun — Sum up 29 November's world news in one image](https://make.fun/bounty/news-image-20261129)
+# 29 November 2026 — World News in One Image
 
 [![make.fun bounty](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
 [![make.fun rank](https://make.fun/badge/news-image-20261129/mohere747-ui/makefun-news1129/rank.svg)](https://make.fun/bounty/news-image-20261129)
 [![make.fun reward](https://make.fun/badge/news-image-20261129/mohere747-ui/makefun-news1129/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
-## What `main.ts` does
+`entry.png` is a 1024x1024 image summing up Sunday 29 November 2026, with a hero date, three illustrated lead stories, a world map and all 39 sourced stories.
 
-The grading sandbox mounts this repository read-only at `/bot` and gives us a writable output directory. `main.ts` creates that directory if needed and copies `entry.png` — the news image stored beside the script — into it as `entry.png`. It uses only Node's built-in `fs` and `path` modules, needs no network access, and is written in CommonJS because the sandbox runs the file directly with Node 22 and no module bundler or ESM configuration.
-
-## Run it locally
+`main.ts` is a CommonJS Node 22 program that copies `entry.png` into `MAKEFUN_OUTPUT_DIR` (default `/output`), creating the directory recursively and writing identical bytes on every run.
 
 ```sh
-# From the repository root
 MAKEFUN_OUTPUT_DIR=./out node main.ts
 ```
-
-With no `MAKEFUN_OUTPUT_DIR` set, the destination is `/output`. Repeated runs are safe: the output directory is created recursively and an existing `entry.png` is simply overwritten.
