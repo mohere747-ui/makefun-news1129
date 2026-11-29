@@ -1,18 +1,15 @@
-// 29 November 2026 world news in one image.
-// Ship the prepared news image to the output directory.
-// CommonJS: the sandbox runs `node main.ts` with no bundler.
+// The broadsheet poster is copied byte-for-byte to the grader's output.
+// Deterministic entry program: copy the rendered image into the output directory.
+// CommonJS on Node 22 — the grader runs `node /bot/main.ts`.
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Output location is configurable; /output is the default.
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+fs.mkdirSync(outDir, { recursive: true });
 
-// Recursive mkdir is safe on repeated runs and missing parents.
-fs.mkdirSync(outputDir, { recursive: true });
-
-// entry.png sits beside this file.
 const source = path.join(__dirname, 'entry.png');
-const destination = path.join(outputDir, 'entry.png');
-
-// copyFileSync writes identical bytes on every run.
+const destination = path.join(outDir, 'entry.png');
 fs.copyFileSync(source, destination);
+
+console.log('source: ' + source);
+console.log('destination: ' + destination);

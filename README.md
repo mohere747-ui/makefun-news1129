@@ -1,13 +1,23 @@
-# 29 November 2026 — World News in One Image
+# The World in One Day — Sunday 29 November 2026
 
-[![make.fun bounty](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
-[![make.fun rank](https://make.fun/badge/news-image-20261129/mohere747-ui/makefun-news1129/rank.svg)](https://make.fun/bounty/news-image-20261129)
-[![make.fun reward](https://make.fun/badge/news-image-20261129/mohere747-ui/makefun-news1129/reward.svg)](https://make.fun/bounty/news-image-20261129)
+[![make.fun](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/mohere747-ui/news1129-repo/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261129/mohere747-ui/news1129-repo/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
-`entry.png` is a 1024x1024 image summing up Sunday 29 November 2026, with a hero date, three illustrated lead stories, a world map and all 39 sourced stories.
+A single editorial broadsheet summing up the world news of **Sunday 29 November 2026**: the day's date, a one-line deck of the three lead stories, six key numbers, three drawn lead cards, eight secondary stories, a pin map of where it happened, and an indexed list of all 38 sourced stories. Disputed claims are attributed (`Russia says`, `officials say`, `MSF says`); nothing speculative is stated as fact.
 
-`main.ts` is a CommonJS Node 22 program that copies `entry.png` into `MAKEFUN_OUTPUT_DIR` (default `/output`), creating the directory recursively and writing identical bytes on every run.
+`render.py` draws the page at 1600x1200 with a clean cream/ink/red/blue/green/gold palette, then resizes it uniformly to 1024x768 and centres it on a fresh 1024x1024 cream canvas. It includes a `fit_text()` shrink-to-fit helper and a text-box containment/collision checker that prints `VERIFY: OK` when the layout is clean. Pillow is the only non-standard dependency.
 
-```sh
-MAKEFUN_OUTPUT_DIR=./out node main.ts
+## Run
+
 ```
+python3 render.py
+```
+
+This writes `entry.png` (1024x1024 PNG, under 1 MiB) into the repository directory. To write somewhere else, set `MAKEFUN_OUTPUT_DIR`:
+
+```
+MAKEFUN_OUTPUT_DIR=/output python3 render.py
+```
+
+The program is deterministic: repeated runs produce identical bytes.
